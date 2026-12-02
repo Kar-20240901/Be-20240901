@@ -2,38 +2,38 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+  <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>com.kar</groupId>
-        <artifactId>be-base-20240901</artifactId>
-        <version>2024.9.1</version>
-    </parent>
+  <parent>
+    <groupId>com.kar</groupId>
+    <artifactId>be-base-20240901</artifactId>
+    <version>2024.9.1</version>
+  </parent>
 
-    <artifactId>be-base-generate-20240901</artifactId>
+  <artifactId>be-base-generate-20240901</artifactId>
 
-    <dependencies>
+  <dependencies>
 
-        <!-- tencentcloud-sdk -->
-        <dependency>
-            <groupId>com.tencentcloudapi</groupId>
-            <artifactId>tencentcloud-sdk-java-cvm</artifactId>
-            <version>3.1.1443</version>
-        </dependency>
+    <!-- tencentcloud-sdk -->
+    <dependency>
+      <groupId>com.tencentcloudapi</groupId>
+      <artifactId>tencentcloud-sdk-java-cvm</artifactId>
+      <version>3.1.1443</version>
+    </dependency>
 
-        <!-- ssh，sftp -->
-        <dependency>
-            <groupId>com.jcraft</groupId>
-            <artifactId>jsch</artifactId>
-        </dependency>
+    <!-- ssh，sftp -->
+    <dependency>
+      <groupId>com.jcraft</groupId>
+      <artifactId>jsch</artifactId>
+    </dependency>
 
-        <!-- be-base-web-20240901 -->
-        <dependency>
-            <groupId>${kar.groupId}</groupId>
-            <artifactId>be-base-web-20240901</artifactId>
-            <version>${kar.version}</version>
-        </dependency>
+    <!-- be-base-web-20240901 -->
+    <dependency>
+      <groupId>${kar.groupId}</groupId>
+      <artifactId>be-base-web-20240901</artifactId>
+      <version>${kar.version}</version>
+    </dependency>
 
-    </dependencies>
+  </dependencies>
 
 </project>
