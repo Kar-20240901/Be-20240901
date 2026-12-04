@@ -1,6 +1,7 @@
 be:
   common:
     host: localhost
+    username-kafka: admin
     username: root
     password: password
   mysql:
