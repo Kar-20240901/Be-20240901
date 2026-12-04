@@ -2,10 +2,10 @@ package com.kar20240901.be.base.web.configuration.base;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.net.NetUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.HttpGlobalConfig;
 import com.kar20240901.be.base.web.configuration.socket.NettyWebSocketProperties;
 import com.kar20240901.be.base.web.util.socket.SocketUtil;
-import java.util.concurrent.ThreadPoolExecutor;
 import lombok.extern.slf4j.Slf4j;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,6 +24,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.concurrent.ExecutorConfigurationSupport;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
+
+import java.util.concurrent.ThreadPoolExecutor;
 
 @Configuration
 @ComponentScan(basePackages = "com.kar20240901.be")
@@ -46,9 +48,9 @@ public class BaseConfiguration implements ApplicationRunner {
 
         String localMacAddress = NetUtil.getLocalMacAddress();
 
-        if (localMacAddress == null) {
+        if (StrUtil.isBlank(localMacAddress)) {
 
-            localMacAddress = "";
+            localMacAddress = "HOSTNAME-" + NetUtil.getLocalHostName();
 
         }
 
@@ -59,8 +61,8 @@ public class BaseConfiguration implements ApplicationRunner {
     public static NettyWebSocketProperties nettyWebSocketProperties;
 
     public BaseConfiguration(@Value("${spring.application.name:applicationName}") String applicationName,
-        @Value("${server.port:8080}") int port, @Value("${spring.profiles.active:prod}") String profilesActive,
-        NettyWebSocketProperties nettyWebSocketProperties) {
+                             @Value("${server.port:8080}") int port, @Value("${spring.profiles.active:prod}") String profilesActive,
+                             NettyWebSocketProperties nettyWebSocketProperties) {
 
         BaseConfiguration.applicationName = applicationName;
         BaseConfiguration.port = port;
@@ -175,7 +177,7 @@ public class BaseConfiguration implements ApplicationRunner {
         String host = SocketUtil.getHost(nettyWebSocketProperties);
 
         log.info("服务已启动，耗时：{}，地址：http://{}:{}",
-            DateUtil.formatBetween(System.currentTimeMillis() - START_TIME), host, port);
+                DateUtil.formatBetween(System.currentTimeMillis() - START_TIME), host, port);
 
     }
 
